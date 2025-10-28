@@ -1,0 +1,21 @@
+{
+  "name": "Task Tackler",
+  "short_name": "TaskTackler",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%239b4dff'/%3E%3Ctext x='50%25' y='60%25' font-size='22' text-anchor='middle' fill='%23ffd400' font-family='Arial'%3ETT%3C/text%3E%3C/svg%3E",
+      "sizes": "48x48",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%239b4dff'/%3E%3Ctext x='50%25' y='58%25' font-size='72' text-anchor='middle' fill='%23ffd400' font-family='Arial'%3ETT%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#2b0066",
+  "theme_color": "#2b0066",
+  "scope": "/"
+}

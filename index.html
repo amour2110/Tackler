@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Tackler — Hybrid PWA</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#2b0066"/>
+  <meta name="description" content="A powerful hybrid task management and productivity app with offline capabilities">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app" class="app-wrap" aria-live="polite">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+      <div class="logo-row">
+        <div class="logo">TT</div>
+        <div>
+          <div class="app-title">Task Tackler</div>
+          <div class="tagline">Bright days, focused nights ✨</div>
+        </div>
+      </div>
+
+      <div class="streak-card">
+        <div class="streak-label">Current Streak</div>
+        <div class="streak-count" id="streakCount">0</div>
+        <div class="streak-controls">
+          <button id="checkInBtn" class="small-btn">Check-in</button>
+          <button id="resetStreakBtn" class="small-btn">Reset</button>
+        </div>
+        <div class="streak-last" id="streakLast">No check-ins yet</div>
+      </div>
+
+      <nav id="sideNav" class="nav" aria-label="Sections">
+        <a href="#" data-target="dashboard" class="nav-link active">📊 Dashboard</a>
+        <a href="#" data-target="calendar" class="nav-link">📅 Calendar</a>
+        <a href="#" data-target="timer" class="nav-link">⏱ Focus Timer</a>
+        <a href="#" data-target="tasks" class="nav-link">✅ Tasks</a>
+        <a href="#" data-target="notes" class="nav-link">🗒 Notes</a>
+        <a href="#" data-target="motivation" class="nav-link">💪 Motivation</a>
+        <a href="#" data-target="settings" class="nav-link">⚙️ Settings</a>
+      </nav>
+
+      <div class="footer-controls">
+        <button id="openSidebarBtn" class="small-btn mobile-toggle">☰</button>
+        <button id="themeToggle" class="theme-btn">✨ Theme</button>
+        <div class="meta">
+          <small id="syncStatus">Sync: Local</small>
+          <small>v2.0</small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main" role="main">
+      <header class="topbar">
+        <div class="left">
+          <button id="openMobileSidebar" class="small-btn mobile-toggle">☰</button>
+          <div class="page-title" id="pageTitle">Dashboard</div>
+        </div>
+        <div class="controls">
+          <input id="globalSearch" class="search" placeholder="Search tasks & notes..." />
+          <div class="pill" id="todayBadge">Today</div>
+          <div id="dateNow" class="date-now"></div>
+        </div>
+      </header>
+
+      <!-- Sections -->
+      <section id="dashboard" class="card content-section" aria-labelledby="pageTitle">
+        <div class="dashboard-grid">
+          <div class="left-col">
+            <div class="card card-inline">
+              <div class="card-header">
+                <h3>📅 Upcoming</h3>
+                <div class="quick-add">
+                  <input id="quickTask" placeholder="Quick add..." />
+                  <button id="addQuick" class="small-btn">Add</button>
+                </div>
+              </div>
+              <div id="upcomingList" class="upcoming-list"></div>
+            </div>
+
+            <div class="card">
+              <h3>📚 Study History</h3>
+              <table class="history-table">
+                <thead><tr><th>Date</th><th>Subject</th><th>Hours</th></tr></thead>
+                <tbody id="historyTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="right-col">
+            <div class="card">
+              <h3>📊 Weekly</h3>
+              <div class="week-grid" aria-hidden="true">
+                <div class="pill">Mon<br><strong>4h</strong></div>
+                <div class="pill">Tue<br><strong>5h</strong></div>
+                <div class="pill">Wed<br><strong>6h</strong></div>
+                <div class="pill">Thu<br><strong>7h</strong></div>
+                <div class="pill">Fri<br><strong>8h</strong></div>
+                <div class="pill">Sat<br><strong>3h</strong></div>
+                <div class="pill">Sun<br><strong>2h</strong></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>📅 Mini Calendar</h3>
+              <div id="dashboardCalendar" class="calendar"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="calendar" class="card content-section" style="display:none">
+        <div class="card-header">
+          <h3>📅 Smart Calendar</h3>
+          <div class="calendar-controls">
+            <button id="prevMonth" class="small-btn">‹</button>
+            <div id="calendarMonth" class="pill"></div>
+            <button id="nextMonth" class="small-btn">›</button>
+          </div>
+        </div>
+        <div id="calendarMain" class="calendar"></div>
+        <div id="dayDetails" class="day-details"></div>
+      </section>
+
+      <section id="timer" class="card content-section" style="display:none">
+        <h3>⏱ Focus Timer</h3>
+        <div class="timer">
+          <div id="timerDisplay" class="timer-display">25:00</div>
+          <div class="timer-controls">
+            <button id="timerStart" class="btn primary">Start</button>
+            <button id="timerPause" class="btn">Pause</button>
+            <button id="timerReset" class="btn">Reset</button>
+          </div>
+          <div class="break-controls">
+            <button id="shortBreak" class="small-btn">Short Break</button>
+            <button id="longBreak" class="small-btn">Long Break</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tasks" class="card content-section" style="display:none">
+        <div class="card-header">
+          <h3>✅ Tasks</h3>
+          <div class="task-add">
+            <input id="taskInput" placeholder="New task..." />
+            <button id="addTaskBtn" class="small-btn">Add</button>
+          </div>
+        </div>
+        <div id="tasksList" class="task-list"></div>
+      </section>
+
+      <section id="notes" class="card content-section" style="display:none">
+        <div class="card-header">
+          <h3>🗒 Notes</h3>
+          <div class="note-add">
+            <input id="noteTitle" placeholder="Title..." />
+            <button id="addNoteBtn" class="small-btn">Save Note</button>
+          </div>
+        </div>
+        <div id="notesList" class="notes-grid"></div>
+      </section>
+
+      <section id="motivation" class="card content-section" style="display:none">
+        <h3>💪 Motivation Zone</h3>
+        <div class="motivation-grid">
+          <div class="card mini-card">
+            <div class="muted">Daily Quote</div>
+            <div class="quote" id="dailyQuote">"Bright goals, brighter wins."</div>
+            <button id="newQuoteBtn" class="small-btn" style="margin-top:8px">New Quote</button>
+          </div>
+          <div class="card mini-card centered">
+            <div id="motivationStreak" class="motivation-streak">0</div>
+            <div class="muted">Streak</div>
+          </div>
+          <div class="card mini-card">
+            <div class="muted">Achievements</div>
+            <div id="achievementsList" class="achievements-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings" class="card content-section" style="display:none">
+        <h3>⚙️ Settings & Data</h3>
+        <div class="settings-grid">
+          <div class="card">
+            <h4>📊 Data Management</h4>
+            <div class="settings-controls">
+              <button id="exportDataBtn" class="btn">📤 Export Data</button>
+              <button id="importDataBtn" class="btn">📥 Import Data</button>
+              <button id="clearDataBtn" class="btn" style="background: #ff4444;">🗑️ Clear All Data</button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h4>☁️ Cloud Sync</h4>
+            <div class="settings-controls">
+              <button id="enableSyncBtn" class="btn">☁️ Enable Cloud Sync</button>
+              <button id="syncNowBtn" class="btn">🔄 Sync Now</button>
+              <div class="muted" id="syncInfo">Cloud sync is currently disabled</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>🎨 Appearance</h4>
+            <div class="settings-controls">
+              <label>
+                <input type="checkbox" id="darkModeToggle" checked> Dark Mode
+              </label>
+              <label>
+                <input type="checkbox" id="compactModeToggle"> Compact Mode
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4>🔔 Notifications</h4>
+            <div class="settings-controls">
+              <label>
+                <input type="checkbox" id="taskRemindersToggle"> Task Reminders
+              </label>
+              <label>
+                <input type="checkbox" id="breakRemindersToggle"> Break Reminders
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- bottom nav (mobile) -->
+  <nav id="bottomNav" class="bottom-nav" style="display:none">
+    <a href="#" data-target="dashboard" class="nav-link">📊</a>
+    <a href="#" data-target="calendar" class="nav-link">📅</a>
+    <a href="#" data-target="timer" class="nav-link">⏱️</a>
+    <a href="#" data-target="tasks" class="nav-link">✅</a>
+  </nav>
+
+  <div id="toast" class="toast" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
